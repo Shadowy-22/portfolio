@@ -2,7 +2,7 @@ import type { Content } from "./types";
 
 export const es: Content = {
   meta: {
-    title: "Juan Bautista Aguilar, desarrollador backend y full stack",
+    title: "Juan Bautista Aguilar | Desarrollador backend y full stack",
     description:
       "Creo aplicaciones web de punta a punta con Java, Spring Boot y React. Mirá mis proyectos y mi recorrido.",
   },
