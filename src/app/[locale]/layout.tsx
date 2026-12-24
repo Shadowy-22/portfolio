@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       type: "website",
       siteName: site.name,
       locale: languages[locale].openGraph,
-      // Captura de la portada: hay que rehacerla si cambian la foto o el puesto.
-      images: [{ url: `/og/${locale}.jpg`, width: 1200, height: 630, alt: site.name }],
+      // Captura de la portada: si se rehace, subir la versión para que no quede la anterior guardada.
+      images: [{ url: `/og/${locale}.jpg?v=2`, width: 1200, height: 630, alt: site.name }],
     },
     twitter: { card: "summary_large_image" },
   };
