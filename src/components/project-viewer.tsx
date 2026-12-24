@@ -51,12 +51,13 @@ export function ProjectViewer({ projects, ui, shotNames }: Labels & { projects: 
 
       <div className="grid items-start gap-[26px] md:grid-cols-[minmax(0,1fr)_336px]">
         <article className="@container overflow-hidden rounded-3xl border border-line bg-night max-md:order-1">
-          <div className="flex min-h-14 items-center gap-2.5 px-[18px] text-base text-soft md:px-6">
+          <div className="flex min-h-14 items-center gap-2.5 px-[18px] text-base whitespace-nowrap text-soft md:px-6">
             <b className="font-semibold">{ui[current.kind]}</b>
             {current.featured && (
-              <span className="inline-flex items-center gap-[7px] font-[650] text-lime">
-                <StarIcon className="size-4" />
-                {ui.featured}
+              // Si no entra todo en un renglón, la palabra baja, queda oculta y se ve solo la estrella.
+              <span className="flex h-[1lh] min-w-0 flex-wrap gap-x-[7px] overflow-hidden font-[650] text-lime">
+                <StarIcon className="h-[1lh] w-4" />
+                <span>{ui.featured}</span>
               </span>
             )}
             <span className="ml-auto tabular-nums">{position}</span>
