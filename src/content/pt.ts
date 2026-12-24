@@ -6,7 +6,13 @@ export const pt: Content = {
     description:
       "Crio aplicações web de ponta a ponta com Java, Spring Boot e React. Conheça meus projetos e minha trajetória.",
   },
-  nav: { projects: "Projetos", path: "Trajetória", tech: "Tecnologias", about: "Sobre mim", contact: "Contato" },
+  nav: {
+    projects: "Projetos",
+    path: "Trajetória",
+    tech: "Tecnologias",
+    about: "Sobre mim",
+    contact: "Contato",
+  },
   ui: {
     skip: "Ir para o conteúdo",
     home: "Juan Bautista Aguilar, início",
@@ -35,17 +41,24 @@ export const pt: Content = {
     text: "Crio aplicações web de ponta a ponta, desde uma API segura em Java e Spring Boot até uma interface clara em React. Mais de 3 anos desenvolvendo software.",
     cta: "Ver projetos",
   },
+  projectsIntro:
+    "Cada um me fez resolver um problema diferente. Escolha um para ver as telas, como funciona e com o que foi feito.",
   shots: {
     panel: "Painel",
     garita: "Portaria",
     historial: "Histórico",
     usuarios: "Login",
     devwebcamp: "Início",
+    "devwebcamp-elegir": "Palestras",
     "devwebcamp-pase": "Ingresso",
+    "devwebcamp-panel": "Painel",
+    appsalon: "Serviços",
+    "appsalon-resumen": "Resumo",
   },
   projects: {
     "control-de-accesos": {
       name: "Control de Accesos",
+      tagline: "Entrada em condomínios",
       summary:
         "Plataforma que decide quem pode entrar em um condomínio fechado, e por quê. Fui o líder técnico de uma equipe de cinco pessoas e cuidei da segurança.",
       intro:
@@ -103,6 +116,7 @@ export const pt: Content = {
     },
     "gestor-de-usuarios": {
       name: "Gestor de usuários",
+      tagline: "Login e permissões",
       summary:
         "Login e permissões para conectar os sistemas de três equipes da universidade. Desenvolvi todo o frontend.",
       intro:
@@ -126,6 +140,7 @@ export const pt: Content = {
     },
     devwebcamp: {
       name: "DevWebCamp",
+      tagline: "Ingressos para um evento tech",
       summary:
         "Site para um evento de tecnologia, com palestras, inscrições e pagamentos. Programei tudo em PHP, do banco de dados à tela.",
       intro:
@@ -140,7 +155,15 @@ export const pt: Content = {
             "A administração cadastra eventos e palestrantes, e acompanha receita, inscritos e vagas em um painel.",
           ],
         },
-        { image: "devwebcamp-pase", caption: "O ingresso virtual que cada participante recebe." },
+        {
+          image: "devwebcamp-elegir",
+          caption: "Quem vai presencialmente escolhe suas palestras e um brinde.",
+        },
+        {
+          image: "devwebcamp-pase",
+          caption: "O ingresso que cada participante recebe, com seu próprio código.",
+        },
+        { image: "devwebcamp-panel", caption: "O painel da organização, com receita, inscritos e vagas." },
         {
           title: "Como foi feito",
           paragraphs: [
@@ -149,9 +172,36 @@ export const pt: Content = {
         },
       ],
     },
+    appsalon: {
+      name: "AppSalon",
+      tagline: "Horários para um salão",
+      summary:
+        "Agendamento para um salão de cabeleireiro. O cliente escolhe serviços, dia e horário em três passos, e o salão vê sua agenda.",
+      intro:
+        "Um projeto de prática com uma ideia simples: marcar um horário no salão deve ser fácil e claro em cada passo.",
+      blocks: [
+        {
+          title: "Como funciona",
+          items: [
+            "O cliente cria uma conta, confirma por e-mail e escolhe um ou mais serviços.",
+            "Depois indica o dia e o horário, dentro do expediente, e revisa o resumo antes de confirmar.",
+            "A administração vê os agendamentos de cada dia, com os dados do cliente e o total.",
+            "Também pode adicionar, editar e excluir os serviços e seus preços.",
+          ],
+        },
+        { image: "appsalon-resumen", caption: "O resumo antes de confirmar o agendamento." },
+        {
+          title: "Como foi feito",
+          paragraphs: [
+            "Foi programado em PHP com arquitetura MVC e sem framework, com MySQL como banco de dados. O agendamento acontece em uma única tela: o JavaScript busca os serviços e salva o agendamento por meio de uma API própria.",
+          ],
+        },
+      ],
+    },
   },
   path: {
-    strengthLabel: "O que eu agrego:",
+    intro: "Estudo, trabalho e projetos: o que fiz em cada etapa e o que levei para a seguinte.",
+    strengthLabel: "O que me trouxe:",
     items: [
       {
         when: "2023 – 2026",
@@ -159,7 +209,7 @@ export const pt: Content = {
         note: "Analista de Sistemas, curso de 3 anos na UNSAdA, universidade pública da Argentina",
         text: "Uma base técnica sólida em programação, estruturas de dados, bancos de dados e redes, e também no que envolve o código: requisitos, design de software e gestão de projetos. Concluí as 23 disciplinas com média 9/10.",
         strength:
-          "analiso o problema, defino os requisitos e planejo antes de programar, para construir o que realmente é necessário.",
+          "o hábito de analisar o problema, definir os requisitos e planejar antes de programar, para construir o que realmente é necessário.",
       },
       {
         when: "Dez 2023 – set 2024",
@@ -185,18 +235,25 @@ export const pt: Content = {
     ],
   },
   tech: {
+    intro: "As que já usei nos meus projetos e no trabalho, para construir, testar e publicar.",
     groups: {
-      backend: { title: "Backend", text: "O que mais gosto: APIs REST, regras de negócio, segurança e dados." },
+      backend: {
+        title: "Backend",
+        text: "Para criar APIs REST seguras, com suas regras de negócio e seus dados.",
+      },
       frontend: {
         title: "Frontend",
-        text: "Interfaces claras e responsivas, conectadas a uma API e fáceis de manter.",
+        text: "Para montar interfaces claras e responsivas, conectadas a uma API.",
       },
       infrastructure: {
         title: "Infraestrutura",
         text: "Para que o que eu programo possa ser instalado, publicado e mantido.",
       },
+      tools: {
+        title: "Ferramentas",
+        text: "Para testar o que faço e trabalhar em equipe, com Scrum e GitFlow.",
+      },
     },
-    note: "Para testar, uso JUnit e Postman. Para trabalhar em equipe, Scrum, GitFlow, Trello e Figma.",
   },
   about: {
     paragraphs: [

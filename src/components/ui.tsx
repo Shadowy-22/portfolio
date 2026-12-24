@@ -15,14 +15,47 @@ export function Dot() {
   );
 }
 
-export function SectionTitle({ children, className = "" }: { children: ReactNode; className?: string }) {
+/** Línea de terminal: un guiño, no hace falta leerla en voz alta. */
+export function Prompt({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <h2
-      className={`text-[clamp(34px,4.6vw,60px)] leading-none font-[780] tracking-[-0.04em] ${className || "mb-[clamp(26px,3vw,40px)]"}`}
+    <p
+      aria-hidden="true"
+      className={`font-mono text-[15px] leading-snug text-soft md:text-[17px] ${className}`}
     >
-      {children}
-      <Dot />
-    </h2>
+      <span className="text-lime">~/portfolio $</span> {children}
+    </p>
+  );
+}
+
+export function SectionTitle({
+  children,
+  className = "",
+  command,
+  intro,
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Comando que "abre" la sección. En el celular va sin la carpeta, para que entre en un renglón. */
+  command?: string;
+  /** Una línea que cuenta qué se ve en la sección. */
+  intro?: string;
+}) {
+  return (
+    <div className={className || "mb-[clamp(22px,2.4vw,30px)]"}>
+      {command && (
+        <p aria-hidden="true" className="mb-2 font-mono text-[15px] leading-snug text-soft md:text-[17px]">
+          <span className="text-lime">
+            <span className="max-md:hidden">~/portfolio </span>$
+          </span>{" "}
+          {command}
+        </p>
+      )}
+      <h2 className="text-[clamp(34px,4.6vw,60px)] leading-none font-[780] tracking-[-0.04em]">
+        {children}
+        <Dot />
+      </h2>
+      {intro && <p className="mt-[18px] text-pretty text-soft">{intro}</p>}
+    </div>
   );
 }
 

@@ -7,6 +7,8 @@ export type DetailBlock =
 
 export type ProjectText = {
   name: string;
+  /** Qué es, en pocas palabras: va en la lista de proyectos. */
+  tagline: string;
   summary: string;
   intro: string;
   demoLabel?: string;
@@ -50,10 +52,11 @@ export type Content = {
     technologies: string;
   };
   hero: { role: string; text: string; cta: string };
+  projectsIntro: string;
   shots: Record<ShotId, string>;
   projects: Record<ProjectSlug, ProjectText>;
-  path: { strengthLabel: string; items: PathItem[] };
-  tech: { groups: Record<TechGroupId, { title: string; text: string }>; note: string };
+  path: { intro: string; strengthLabel: string; items: PathItem[] };
+  tech: { intro: string; groups: Record<TechGroupId, { title: string; text: string }> };
   about: {
     paragraphs: string[];
     location: [label: string, value: string];

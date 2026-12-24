@@ -8,7 +8,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { ChevronIcon, GitHubIcon, PauseIcon, PlayIcon, StarIcon } from "./icons";
 import { buttonOutline, buttonPrimary, buttonSecondary, StackList } from "./ui";
 
-export type ProjectCard = Project & { name: string; summary: string; demoLabel?: string };
+export type ProjectCard = Project & { name: string; tagline: string; summary: string; demoLabel?: string };
 type Labels = { ui: Content["ui"]; shotNames: Content["shots"] };
 type Filter = "all" | "fullstack" | "frontend" | "demo";
 
@@ -106,17 +106,17 @@ export function ProjectViewer({ projects, ui, shotNames }: Labels & { projects: 
               type="button"
               aria-pressed={p === current}
               onClick={() => setSlug(p.slug)}
-              className="grid grid-cols-[64px_1fr_auto] items-center gap-3.5 rounded-[14px] border border-transparent p-2 text-left transition-colors hover:bg-raised aria-pressed:border-lime aria-pressed:bg-raised"
+              className="grid grid-cols-[64px_1fr_auto] items-center gap-3.5 rounded-[14px] border border-transparent p-2 text-left md:grid-cols-[92px_1fr_auto] md:py-3 transition-colors hover:bg-raised aria-pressed:border-lime aria-pressed:bg-raised"
             >
               <Image
                 src={shots[p.shots[0]]}
                 alt=""
                 sizes="96px"
-                className="h-[46px] w-16 rounded-lg object-cover object-left-top"
+                className="h-[46px] w-16 rounded-lg object-cover object-left-top md:h-[70px] md:w-[92px]"
               />
               <span>
                 <b className="block text-[17px] leading-tight font-[650]">{p.name}</b>
-                <span className="text-[15px] text-soft">{ui[p.kind]}</span>
+                <span className="block text-[15px] leading-snug text-soft">{p.tagline}</span>
               </span>
               {p.featured && <StarIcon className="size-4 text-lime" />}
             </button>
@@ -195,7 +195,7 @@ function Carousel({ project, ui, shotNames }: Labels & { project: ProjectCard })
       onPointerEnter={(e) => (hovered.current = e.pointerType === "mouse")}
       onPointerLeave={() => (hovered.current = false)}
     >
-      <div className="group relative bg-raised">
+      <div className="relative bg-raised">
         <div
           ref={rail}
           onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
@@ -203,11 +203,17 @@ function Carousel({ project, ui, shotNames }: Labels & { project: ProjectCard })
           className="flex aspect-[16/10] snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto md:aspect-[16/8.5]"
         >
           {project.shots.map((id: ShotId, i) => (
-            <Link key={id} href={href} scroll={false} tabIndex={-1} className="h-full w-full shrink-0 snap-start">
+            <Link
+              key={id}
+              href={href}
+              scroll={false}
+              tabIndex={-1}
+              className="h-full w-full shrink-0 snap-start"
+            >
               <Image
                 src={shots[id]}
                 alt={`${project.name}, ${shotNames[id]}`}
-                sizes="(min-width: 1200px) 740px, 100vw"
+                sizes="(min-width: 1200px) 1040px, 100vw"
                 loading={i === 0 ? "eager" : "lazy"}
                 draggable={false}
                 className="size-full object-cover object-left-top"
@@ -217,15 +223,23 @@ function Carousel({ project, ui, shotNames }: Labels & { project: ProjectCard })
         </div>
         {many && (
           <>
-            <ArrowButton label={ui.prevShot} onClick={() => choose(index - 1)} className="left-4 [&_svg]:rotate-180" />
-            <ArrowButton label={ui.nextShot} onClick={() => choose(index + 1)} className="right-4" />
+            <ArrowButton
+              label={ui.prevShot}
+              onClick={() => choose(index - 1)}
+              className="left-2.5 md:left-4 [&_svg]:rotate-180"
+            />
+            <ArrowButton
+              label={ui.nextShot}
+              onClick={() => choose(index + 1)}
+              className="right-2.5 md:right-4"
+            />
           </>
         )}
       </div>
 
       {many && (
         <div className="flex gap-2.5 px-[18px] pt-3.5 md:px-6">
-          <div ref={bars} className="flex flex-1 gap-2.5">
+          <div ref={bars} className="flex flex-1 items-start gap-2.5">
             {project.shots.map((id, i) => (
               <button
                 key={id}
@@ -258,13 +272,21 @@ function Carousel({ project, ui, shotNames }: Labels & { project: ProjectCard })
   );
 }
 
-function ArrowButton({ label, onClick, className }: { label: string; onClick: () => void; className: string }) {
+function ArrowButton({
+  label,
+  onClick,
+  className,
+}: {
+  label: string;
+  onClick: () => void;
+  className: string;
+}) {
   return (
     <button
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`absolute top-1/2 -mt-6 hidden size-12 place-items-center rounded-full bg-night opacity-0 transition-opacity group-hover:opacity-100 hover:text-lime focus-visible:opacity-100 md:grid ${className}`}
+      className={`absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-night/85 hover:bg-night hover:text-lime md:size-12 ${className}`}
     >
       <ChevronIcon className="size-5" />
     </button>

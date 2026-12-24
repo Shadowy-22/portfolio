@@ -6,7 +6,13 @@ export const es: Content = {
     description:
       "Creo aplicaciones web de punta a punta con Java, Spring Boot y React. Mirá mis proyectos y mi recorrido.",
   },
-  nav: { projects: "Proyectos", path: "Recorrido", tech: "Tecnologías", about: "Sobre mí", contact: "Contacto" },
+  nav: {
+    projects: "Proyectos",
+    path: "Recorrido",
+    tech: "Tecnologías",
+    about: "Sobre mí",
+    contact: "Contacto",
+  },
   ui: {
     skip: "Ir al contenido",
     home: "Juan Bautista Aguilar, inicio",
@@ -35,17 +41,24 @@ export const es: Content = {
     text: "Creo aplicaciones web de punta a punta, desde una API segura en Java y Spring Boot hasta una interfaz clara en React. Más de 3 años desarrollando software.",
     cta: "Ver proyectos",
   },
+  projectsIntro:
+    "Cada uno me hizo resolver un problema distinto. Elegí uno para ver sus pantallas, cómo funciona y con qué está hecho.",
   shots: {
     panel: "Panel",
     garita: "Garita",
     historial: "Historial",
     usuarios: "Ingreso",
     devwebcamp: "Inicio",
+    "devwebcamp-elegir": "Charlas",
     "devwebcamp-pase": "Pase",
+    "devwebcamp-panel": "Panel",
+    appsalon: "Servicios",
+    "appsalon-resumen": "Resumen",
   },
   projects: {
     "control-de-accesos": {
       name: "Control de Accesos",
+      tagline: "Ingreso a barrios privados",
       summary:
         "Plataforma que decide quién puede entrar a un barrio privado, y por qué. Fui el líder técnico de un equipo de cinco y me encargué de la seguridad.",
       intro:
@@ -103,6 +116,7 @@ export const es: Content = {
     },
     "gestor-de-usuarios": {
       name: "Gestor de usuarios",
+      tagline: "Inicio de sesión y permisos",
       summary:
         "Inicio de sesión y permisos para conectar los sistemas de tres equipos de la universidad. Desarrollé todo el frontend.",
       intro:
@@ -126,6 +140,7 @@ export const es: Content = {
     },
     devwebcamp: {
       name: "DevWebCamp",
+      tagline: "Entradas para un evento tech",
       summary:
         "Sitio para un evento de tecnología, con conferencias, inscripciones y pagos. Lo programé en PHP, de la base de datos a la pantalla.",
       intro:
@@ -140,7 +155,12 @@ export const es: Content = {
             "La administración carga eventos y ponentes, y ve ingresos, inscriptos y cupos en un panel.",
           ],
         },
-        { image: "devwebcamp-pase", caption: "El pase virtual que recibe cada asistente." },
+        { image: "devwebcamp-elegir", caption: "Quien va en persona elige sus charlas y un regalo." },
+        { image: "devwebcamp-pase", caption: "El pase que recibe cada asistente, con su propio código." },
+        {
+          image: "devwebcamp-panel",
+          caption: "El panel de la organización, con ingresos, inscriptos y cupos.",
+        },
         {
           title: "Cómo está hecho",
           paragraphs: [
@@ -149,9 +169,36 @@ export const es: Content = {
         },
       ],
     },
+    appsalon: {
+      name: "AppSalon",
+      tagline: "Turnos para una peluquería",
+      summary:
+        "Reserva de turnos para una peluquería. El cliente elige servicios, día y hora en tres pasos, y el local ve su agenda.",
+      intro:
+        "Un proyecto de práctica con una idea simple: que reservar un turno en la peluquería sea fácil y se entienda paso a paso.",
+      blocks: [
+        {
+          title: "Cómo funciona",
+          items: [
+            "El cliente crea su cuenta, la confirma por correo y elige uno o más servicios.",
+            "Después indica el día y la hora, dentro del horario de atención, y revisa el resumen antes de confirmar.",
+            "La administración ve los turnos de cada día, con los datos del cliente y el total.",
+            "También puede agregar, editar y borrar los servicios y sus precios.",
+          ],
+        },
+        { image: "appsalon-resumen", caption: "El resumen antes de confirmar el turno." },
+        {
+          title: "Cómo está hecho",
+          paragraphs: [
+            "Está programado en PHP con arquitectura MVC y sin framework, con MySQL como base de datos. La reserva funciona en una sola pantalla: JavaScript pide los servicios y guarda el turno por medio de una API propia.",
+          ],
+        },
+      ],
+    },
   },
   path: {
-    strengthLabel: "Lo que aporto:",
+    intro: "Estudio, trabajo y proyectos: qué hice en cada etapa y qué me llevé para la siguiente.",
+    strengthLabel: "Lo que me aportó:",
     items: [
       {
         when: "2023 – 2026",
@@ -159,7 +206,7 @@ export const es: Content = {
         note: "Universidad Nacional de San Antonio de Areco (UNSAdA)",
         text: "Una base técnica sólida en programación, estructuras de datos, bases de datos y redes, y también en lo que rodea al código: requerimientos, diseño de software y gestión de proyectos. Completé las 23 materias con un promedio de 9/10.",
         strength:
-          "analizo el problema, defino los requerimientos y planifico antes de programar, para construir lo que realmente hace falta.",
+          "el hábito de analizar el problema, definir los requerimientos y planificar antes de programar, para construir lo que realmente hace falta.",
       },
       {
         when: "Dic 2023 – sept 2024",
@@ -185,18 +232,25 @@ export const es: Content = {
     ],
   },
   tech: {
+    intro: "Las que ya usé en mis proyectos y en el trabajo, para construir, probar y publicar.",
     groups: {
-      backend: { title: "Backend", text: "Lo que más me gusta: APIs REST, reglas de negocio, seguridad y datos." },
+      backend: {
+        title: "Backend",
+        text: "Para crear APIs REST seguras, con sus reglas de negocio y sus datos.",
+      },
       frontend: {
         title: "Frontend",
-        text: "Interfaces claras y responsive, conectadas a una API y fáciles de mantener.",
+        text: "Para armar interfaces claras y responsive, conectadas a una API.",
       },
       infrastructure: {
         title: "Infraestructura",
         text: "Para que lo que programo se pueda instalar, publicar y mantener.",
       },
+      tools: {
+        title: "Herramientas",
+        text: "Para probar lo que hago y trabajar en equipo, con Scrum y GitFlow.",
+      },
     },
-    note: "Para probar uso JUnit y Postman. Para trabajar en equipo, Scrum, GitFlow, Trello y Figma.",
   },
   about: {
     paragraphs: [

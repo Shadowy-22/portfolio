@@ -8,11 +8,12 @@
   --color-raised: #26332a;
   --color-line: #38483d;
   --color-ink: #ebf1ec;
-  --color-soft: #a9b8ae;
+  --color-soft: #c2cdc5;
   --color-lime: #c5e37c;
   --color-lime-ink: #25340a;
 
   --font-sans: var(--font-schibsted), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-enter: enter 0.8s var(--ease-out-soft) both;
 
@@ -54,7 +55,8 @@
 
 @utility wrap {
   width: 100%;
-  max-width: 1200px;
+  /* Crece un poco en pantallas grandes. */
+  max-width: clamp(1200px, 82vw, 1400px);
   margin-inline: auto;
   padding-inline: clamp(18px, 4vw, 48px);
 }
@@ -85,5 +87,31 @@
   ::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Cada tecnología cuelga del grupo como un archivo de su carpeta. */
+@utility tree-item {
+  position: relative;
+  padding-block: 9px;
+  padding-left: 42px;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -12px;
+    height: calc(50% + 12px);
+    width: 28px;
+    border: solid #718f4c;
+    border-width: 0 0 3px 3px;
+    border-bottom-left-radius: 14px;
+  }
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-left: 3px solid #718f4c;
   }
 }

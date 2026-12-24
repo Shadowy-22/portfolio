@@ -1,5 +1,9 @@
 import type { StaticImageData } from "next/image";
+import appsalon from "@/assets/projects/appsalon.webp";
+import appsalonResumen from "@/assets/projects/appsalon-resumen.webp";
 import devwebcamp from "@/assets/projects/devwebcamp.webp";
+import devwebcampElegir from "@/assets/projects/devwebcamp-elegir.webp";
+import devwebcampPanel from "@/assets/projects/devwebcamp-panel.webp";
 import devwebcampPase from "@/assets/projects/devwebcamp-pase.webp";
 import garita from "@/assets/projects/garita.webp";
 import historial from "@/assets/projects/historial.webp";
@@ -12,11 +16,15 @@ export const shots = {
   historial,
   usuarios,
   devwebcamp,
+  "devwebcamp-elegir": devwebcampElegir,
   "devwebcamp-pase": devwebcampPase,
+  "devwebcamp-panel": devwebcampPanel,
+  appsalon,
+  "appsalon-resumen": appsalonResumen,
 } satisfies Record<string, StaticImageData>;
 
 export type ShotId = keyof typeof shots;
-export type ProjectSlug = "control-de-accesos" | "gestor-de-usuarios" | "devwebcamp";
+export type ProjectSlug = "control-de-accesos" | "gestor-de-usuarios" | "devwebcamp" | "appsalon";
 export type ProjectKind = "fullstack" | "frontend";
 
 export type Project = {
@@ -41,6 +49,20 @@ export const projects: Project[] = [
     repo: "https://github.com/Shadowy-22/control-de-accesos",
   },
   {
+    slug: "devwebcamp",
+    kind: "fullstack",
+    stack: ["PHP", "MySQL", "JavaScript", "SASS"],
+    shots: ["devwebcamp", "devwebcamp-elegir", "devwebcamp-pase", "devwebcamp-panel"],
+    repo: "https://github.com/Shadowy-22/DevWebCamp_PHP_MVC",
+  },
+  {
+    slug: "appsalon",
+    kind: "fullstack",
+    stack: ["PHP", "MySQL", "JavaScript", "SASS"],
+    shots: ["appsalon", "appsalon-resumen"],
+    repo: "https://github.com/Shadowy-22/APPSalon_MVC_PHP",
+  },
+  {
     slug: "gestor-de-usuarios",
     kind: "frontend",
     stack: ["React", "TypeScript", "Material UI"],
@@ -48,18 +70,11 @@ export const projects: Project[] = [
     demo: "https://user-manager-front.vercel.app",
     repo: "https://github.com/Shadowy-22/user-manager-front",
   },
-  {
-    slug: "devwebcamp",
-    kind: "fullstack",
-    stack: ["PHP", "MySQL", "JavaScript", "SASS"],
-    shots: ["devwebcamp", "devwebcamp-pase"],
-    repo: "https://github.com/Shadowy-22/DevWebCamp_PHP_MVC",
-  },
 ];
 
 export const findProject = (slug: string) => projects.find((p) => p.slug === slug);
 
-export type TechGroupId = "backend" | "frontend" | "infrastructure";
+export type TechGroupId = "backend" | "frontend" | "infrastructure" | "tools";
 
 export const techGroups: { id: TechGroupId; items: { icon: string; name: string }[] }[] = [
   {
@@ -87,6 +102,15 @@ export const techGroups: { id: TechGroupId; items: { icon: string; name: string 
       { icon: "nginx", name: "nginx" },
       { icon: "linux", name: "Linux" },
       { icon: "git", name: "Git" },
+    ],
+  },
+  {
+    id: "tools",
+    items: [
+      { icon: "junit", name: "JUnit" },
+      { icon: "postman", name: "Postman" },
+      { icon: "trello", name: "Trello" },
+      { icon: "figma", name: "Figma" },
     ],
   },
 ];

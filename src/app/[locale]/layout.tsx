@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -10,6 +10,7 @@ import { languages, routing } from "@/i18n/routing";
 import "../globals.css";
 
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const dynamicParams = false;
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
@@ -34,7 +35,11 @@ export default async function LocaleLayout({ children, modal, params }: LayoutPr
   const { nav, ui } = getContent(locale);
 
   return (
-    <html lang={languages[locale].tag} data-scroll-behavior="smooth" className={schibsted.variable}>
+    <html
+      lang={languages[locale].tag}
+      data-scroll-behavior="smooth"
+      className={`${schibsted.variable} ${jetbrains.variable}`}
+    >
       <body>
         <NextIntlClientProvider>
           <a
@@ -43,7 +48,11 @@ export default async function LocaleLayout({ children, modal, params }: LayoutPr
           >
             {ui.skip}
           </a>
-          <SiteHeader locale={locale} nav={nav} ui={{ home: ui.home, menu: ui.menu, language: ui.language }} />
+          <SiteHeader
+            locale={locale}
+            nav={nav}
+            ui={{ home: ui.home, menu: ui.menu, language: ui.language }}
+          />
           {children}
           {modal}
         </NextIntlClientProvider>

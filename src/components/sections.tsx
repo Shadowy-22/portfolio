@@ -10,10 +10,18 @@ import { ProjectViewer } from "./project-viewer";
 import { SideBranches } from "./side-branches";
 import { SocialLinks } from "./social-links";
 import { Timeline } from "./timeline";
-import { buttonPrimary, SectionTitle } from "./ui";
+import { buttonPrimary, Prompt, SectionTitle } from "./ui";
 import { Vine } from "./vine";
 
 type Props = { content: Content };
+
+/** "Sobre mí" pasa a "sobre-mi". */
+const slug = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replaceAll(" ", "-");
 
 export function Hero({ content: { hero, contact } }: Props) {
   return (
@@ -21,6 +29,7 @@ export function Hero({ content: { hero, contact } }: Props) {
       <Vine />
       <div className="wrap relative grid items-center gap-x-[clamp(24px,5vw,72px)] gap-y-[50px] pt-16 pb-14 sm:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] sm:pt-[clamp(76px,12vh,104px)] sm:pb-[78px] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="animate-enter">
+          <Prompt className="mb-4">whoami</Prompt>
           <h1
             data-vine="text"
             className="text-[clamp(44px,5.6vw,80px)] leading-[0.98] font-extrabold tracking-[-0.045em]"
@@ -58,13 +67,15 @@ export function Hero({ content: { hero, contact } }: Props) {
 
 export function Projects({ content }: Props) {
   const cards = projects.map((p) => {
-    const { name, summary, demoLabel } = content.projects[p.slug];
-    return { ...p, name, summary, demoLabel };
+    const { name, tagline, summary, demoLabel } = content.projects[p.slug];
+    return { ...p, name, tagline, summary, demoLabel };
   });
   return (
     <section id="proyectos" className="bg-surface pt-[22px] pb-[26px]">
       <div className="wrap">
-        <SectionTitle>{content.nav.projects}</SectionTitle>
+        <SectionTitle command={`git checkout ${slug(content.nav.projects)}`} intro={content.projectsIntro}>
+          {content.nav.projects}
+        </SectionTitle>
         <ProjectViewer projects={cards} ui={content.ui} shotNames={content.shots} />
       </div>
     </section>
@@ -74,18 +85,34 @@ export function Projects({ content }: Props) {
 export function Path({ content: { nav, path } }: Props) {
   return (
     <section id="recorrido" className="wrap pt-7 pb-[26px]">
-      <SectionTitle>{nav.path}</SectionTitle>
+      <SectionTitle command="git log --graph" intro={path.intro}>
+        {nav.path}
+      </SectionTitle>
       <Timeline>
-        {path.items.map((item) => (
-          <li key={item.title} className="reveal">
-            <p className="font-semibold text-lime">{item.when}</p>
-            <h3 className="text-[clamp(24px,2.5vw,32px)] leading-[1.1] font-[720] tracking-[-0.03em]">
-              {item.title}
-            </h3>
-            {item.note && <p className="mt-1.5 text-base font-[550]">{item.note}</p>}
-            <p className="mt-2 max-w-[60ch] text-soft">{item.text}</p>
-            <p className="mt-2.5 max-w-[60ch]">
-              <b className="font-semibold text-lime">{path.strengthLabel}</b> {item.strength}
+        {path.items.map((item, i) => (
+          <li
+            key={item.title}
+            className="reveal xl:grid xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] xl:items-center xl:gap-x-16"
+          >
+            <div>
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold text-lime">
+                {item.when}
+                <span
+                  aria-hidden="true"
+                  className="rounded-md border border-line px-2 font-mono text-[14px] font-medium text-soft"
+                >
+                  {["main", "feat/servi", "feat/monitoreo", "feat/control-de-accesos"][i]}
+                </span>
+              </p>
+              <h3 className="text-[clamp(24px,2.5vw,32px)] leading-[1.1] font-[720] tracking-[-0.03em]">
+                {item.title}
+              </h3>
+              {item.note && <p className="mt-1.5 text-base font-[550]">{item.note}</p>}
+              <p className="mt-2 max-w-[60ch] text-soft">{item.text}</p>
+            </div>
+            <p className="mt-2.5 max-w-[60ch] xl:mt-0 xl:border-l xl:border-line xl:pl-8">
+              <b className="font-semibold text-lime xl:block">{path.strengthLabel}</b>{" "}
+              <span className="xl:block xl:first-letter:uppercase">{item.strength}</span>
             </p>
           </li>
         ))}
@@ -98,17 +125,22 @@ export function Tech({ content: { nav, tech } }: Props) {
   return (
     <section id="tecnologias" className="bg-surface pt-7 pb-[26px]">
       <div className="wrap">
-        <SectionTitle>{nav.tech}</SectionTitle>
-        <div className="grid gap-[clamp(28px,4vw,56px)] md:grid-cols-3">
+        <SectionTitle command={`tree ${slug(nav.tech)}/`} intro={tech.intro}>
+          {nav.tech}
+        </SectionTitle>
+        <div className="grid gap-[clamp(28px,3vw,44px)] md:grid-cols-2 md:gap-y-0 xl:grid-cols-4">
           {techGroups.map(({ id, items }) => (
-            <div key={id} className="reveal">
+            <div key={id} className="reveal md:row-span-3 md:grid md:grid-rows-subgrid">
               <h3 className="text-[clamp(24px,2.5vw,32px)] leading-[1.1] font-[720] tracking-[-0.03em]">
                 {tech.groups[id].title}
+                <span aria-hidden="true" className="text-lime">
+                  /
+                </span>
               </h3>
               <p className="mt-2.5 text-soft">{tech.groups[id].text}</p>
-              <ul className="mt-5 grid grid-cols-2 gap-3.5 md:grid-cols-1">
+              <ul className="mt-5 pl-2.5 md:max-xl:pb-9">
                 {items.map(({ icon, name }) => (
-                  <li key={icon} className="flex items-center gap-3.5 font-semibold">
+                  <li key={icon} className="flex items-center gap-3.5 font-semibold tree-item">
                     {/* Los íconos son SVG locales: no hay nada que optimizar. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -125,7 +157,6 @@ export function Tech({ content: { nav, tech } }: Props) {
             </div>
           ))}
         </div>
-        <p className="mt-[34px] max-w-[70ch] text-soft">{tech.note}</p>
       </div>
     </section>
   );
@@ -146,7 +177,9 @@ export function About({ content: { nav, about: text } }: Props) {
         className="reveal relative h-[276px] w-[230px] rounded-[26px] object-cover object-[50%_25%] max-sm:justify-self-center md:h-[360px] md:w-[300px]"
       />
       <div className="reveal sm:col-start-2 sm:row-span-2 sm:row-start-1">
-        <SectionTitle className="mb-[18px]">{nav.about}</SectionTitle>
+        <SectionTitle className="mb-[18px]" command={`cat ${slug(nav.about)}.md`}>
+          {nav.about}
+        </SectionTitle>
         {text.paragraphs.map((p) => (
           <p key={p} className="max-w-[60ch] text-[19px] not-first-of-type:mt-4">
             {p}

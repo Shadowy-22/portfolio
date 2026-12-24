@@ -69,7 +69,9 @@ export function grow(
     width,
     start,
     duration,
-    leaf: hasLeaf ? { angle: bent, radius: 2.2 + random() * 3, phase: random() * 6, duration: 400 } : undefined,
+    leaf: hasLeaf
+      ? { angle: bent, radius: 2.2 + random() * 3, phase: random() * 6, duration: 400 }
+      : undefined,
   });
   if (depth === 0) return;
 
@@ -80,7 +82,17 @@ export function grow(
         ? bent + (i ? 1 : -1) * (0.28 + random() * 0.35)
         : bent + (i - 1) * (0.5 + random() * 0.2);
     if (pull) next += Math.atan2(Math.sin(aim - next), Math.cos(aim - next)) * pull;
-    grow(out, random, [x2, y2], next, length * (0.7 + random() * 0.2), width * 0.66, start + duration * 0.8, depth - 1, options);
+    grow(
+      out,
+      random,
+      [x2, y2],
+      next,
+      length * (0.7 + random() * 0.2),
+      width * 0.66,
+      start + duration * 0.8,
+      depth - 1,
+      options,
+    );
   }
 }
 
@@ -98,7 +110,13 @@ export function bezier(p0: Point, p1: Point, p2: Point, p3: Point, steps: number
 export function trace(
   out: Segment[],
   path: Point[],
-  { from, to, start, msPerPx, every }: { from: number; to: number; start: number; msPerPx: number; every: number },
+  {
+    from,
+    to,
+    start,
+    msPerPx,
+    every,
+  }: { from: number; to: number; start: number; msPerPx: number; every: number },
   sprout: (at: Point, angle: number, side: 1 | -1, start: number) => void,
 ) {
   let time = start;
@@ -132,9 +150,15 @@ export function trace(
 }
 
 /** Dibuja la planta tal como está en el momento `elapsed`. `now` mueve las hojas. */
-export function paint(ctx: CanvasRenderingContext2D, plant: Segment[], elapsed: number, now: number) {
+export function paint(
+  ctx: CanvasRenderingContext2D,
+  plant: Segment[],
+  elapsed: number,
+  now: number,
+  color = STEM,
+) {
   ctx.lineCap = "round";
-  ctx.strokeStyle = STEM;
+  ctx.strokeStyle = color;
   for (const s of plant) {
     const p = Math.min(1, (elapsed - s.start) / s.duration);
     if (p <= 0) continue;
