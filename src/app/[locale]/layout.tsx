@@ -23,7 +23,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(site.url),
     title: { default: meta.title, template: `%s | ${site.name}` },
     description: meta.description,
-    openGraph: { type: "website", siteName: site.name, locale: languages[locale].openGraph },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      locale: languages[locale].openGraph,
+      // Captura de la portada: hay que rehacerla si cambian la foto o el puesto.
+      images: [{ url: `/og/${locale}.jpg`, width: 1200, height: 630, alt: site.name }],
+    },
     twitter: { card: "summary_large_image" },
   };
 }
